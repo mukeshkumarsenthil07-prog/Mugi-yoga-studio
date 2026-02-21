@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mugi Yoga Studio</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to right,#e0f7fa,#ffffff);
+}
+
+header{
+    background:#00897b;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+nav{
+    background:#00695c;
+    padding:12px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+nav a:hover{
+    color:yellow;
+}
+
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+/* FLEX LAYOUT */
+.content{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:40px;
+    padding:50px;
+}
+
+.content img{
+    width:400px;
+    height:350px;
+    object-fit:cover;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.section{
+    max-width:500px;
+}
+
+/* Table */
+table{
+    border-collapse:collapse;
+    width:100%;
+    background:white;
+}
+
+table, th, td{
+    border:1px solid #00695c;
+}
+
+th{
+    background:#00897b;
+    color:white;
+    padding:10px;
+}
+
+td{
+    padding:10px;
+}
+
+/* Form */
+input, select{
+    padding:8px;
+    margin:10px 0;
+    width:100%;
+}
+
+button{
+    padding:10px 20px;
+    margin:20px 10px 0 0;
+    border:none;
+    background:#00695c;
+    color:white;
+    font-weight:bold;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#004d40;
+}
+
+footer{
+    background:#004d40;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+@media(max-width:768px){
+    .content{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .content img{
+        width:100%;
+        height:250px;
+    }
+}
+</style>
+
+<script>
+var currentPage = 0;
+var pages;
+
+window.onload = function(){
+    pages = document.getElementsByClassName("page");
+    showPage(currentPage);
+}
+
+function showPage(index){
+    currentPage = index;
+    for(var i=0; i<pages.length; i++){
+        pages[i].classList.remove("active");
+    }
+    pages[currentPage].classList.add("active");
+}
+
+function nextPage(){
+    if(currentPage < pages.length-1){
+        currentPage++;
+        showPage(currentPage);
+    }
+}
+
+function prevPage(){
+    if(currentPage > 0){
+        currentPage--;
+        showPage(currentPage);
+    }
+}
+
+function submitEnquiry(){
+    alert("Enquiry Submitted Successfully!");
+    document.getElementById("enquiryForm").reset();
+}
+
+function submitAdmission(){
+    alert("Admission Form Submitted Successfully!");
+    document.getElementById("admissionForm").reset();
+}
+</script>
+
+</head>
+<body>
+
+<header>
+    <h1>Mugi Yoga Studio</h1>
+    <p>Relax • Refresh • Reconnect</p>
+</header>
+
+<nav>
+    <a onclick="showPage(0)">Home</a>
+    <a onclick="showPage(1)">Classes</a>
+    <a onclick="showPage(2)">Enquiry</a>
+    <a onclick="showPage(3)">Admission</a>
+    <a onclick="showPage(4)">Contact</a>
+</nav>
+
+<!-- Home -->
+<div class="page">
+    <div class="content">
+        <img src="img4.jpeg"hight="100">
+        <div class="section">
+            <h2>Welcome to Mugi Yoga Studio</h2>
+            <p>Improve your body and mind with professional yoga training.At Yoga Studio, we are committed to promoting physical wellness and mental clarity through structured and professionally guided yoga programs. Our experienced instructors provide a calm and supportive environment to help you improve flexibility, strength, and overall well-being. Join us to begin your journey toward a healthier and more balanced life.All age groups</p>
+<p>About the Trainer : Our certified yoga trainer has extensive experience in guiding students of all levels. With a deep understanding of traditional and modern yoga practices, the trainer focuses on proper technique, personalized guidance, and creating a positive, supportive learning environment to help every student achieve their wellness goals. 🧘‍♂️</p>
+            <button onclick="nextPage()">Next</button>
+        </div>
+    </div>
+</div>
+
+<!-- Classes -->
+<div class="page">
+    <div class="content">
+        <img src="img.jpeg">
+        <div class="section">
+            <h2>Our Classes & Timings</h2>
+
+            <table>
+                <tr>
+                    <th>Class</th>
+                    <th>Morning</th>
+                    <th>Evening</th>
+                </tr>
+                <tr>
+                    <td>Hatha Yoga</td>
+                    <td>6:00 AM – 7:00 AM</td>
+                    <td>5:00 PM – 6:00 PM</td>
+                </tr>
+                <tr>
+                    <td>Vinyasa Yoga</td>
+                    <td>7:00 AM – 8:00 AM</td>
+                    <td>6:00 PM – 7:00 PM</td>
+                </tr>
+                <tr>
+                    <td>Meditation</td>
+                    <td>8:00 AM – 8:45 AM</td>
+                    <td>7:00 PM – 7:45 PM</td>
+                </tr>
+                <tr>
+                    <td><b>Mettanity Yoga</b></td>
+                    <td>9:00 AM – 10:00 AM</td>
+                    <td>4:00 PM – 5:00 PM</td>
+                </tr>
+            </table>
+
+            <button onclick="prevPage()">Back</button>
+            <button onclick="nextPage()">Next</button>
+        </div>
+    </div>
+</div>
+
+<!-- Enquiry -->
+<div class="page">
+    <div class="content">
+        <div class="section">
+            <h2>Enquiry Form</h2>
+            <form id="enquiryForm" onsubmit="event.preventDefault(); submitEnquiry();">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="text" placeholder="Phone Number" required>
+                <select required>
+                    <option value="">Select Class</option>
+                    <option>Hatha Yoga</option>
+                    <option>Vinyasa Yoga</option>
+                    <option>Meditation</option>
+                    <option>Mettanity Yoga</option>
+                </select>
+                <button type="submit">Submit</button>
+            </form>
+            <button onclick="prevPage()">Back</button>
+            <button onclick="nextPage()">Next</button>
+        </div>
+    </div>
+</div>
+
+<!-- Admission -->
+<div class="page">
+    <div class="content">
+        <div class="section">
+            <h2>Admission Form</h2>
+            <form id="admissionForm" onsubmit="event.preventDefault(); submitAdmission();">
+                <input type="text" placeholder="Full Name" required>
+                <input type="number" placeholder="Age" required>
+                <input type="text" placeholder="Address" required>
+                <input type="text" placeholder="Phone Number" required>
+                <select required>
+                    <option value="">Choose Course</option>
+                    <option>Hatha Yoga</option>
+                    <option>Vinyasa Yoga</option>
+                    <option>Meditation</option>
+                    <option>Mettanity Yoga</option>
+                </select>
+                <button type="submit">Submit</button>
+            </form>
+            <button onclick="prevPage()">Back</button>
+            <button onclick="nextPage()">Next</button>
+        </div>
+    </div>
+</div>
+
+<!-- Contact -->
+<div class="page">
+    <div class="content">
+        <div class="section">
+            <h2>Contact Us</h2>
+            <p>Email: mugiyogastudio@gmail.com</p>
+            <p>Phone: +91 9876543210</p>
+            <button onclick="prevPage()">Back</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Mugi Yoga Studio | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
